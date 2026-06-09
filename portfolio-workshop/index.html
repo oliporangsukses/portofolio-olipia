@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Olipia Setiawati Ramadani | Portfolio Anak TKJ</title>
+
+    <!-- Bootstrap & Icons CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================= PALET WARNA CREAM AESTHETIC & ANIMASI HOVER ================= */
+      :root {
+        --bg-cream-light: #fdfbf7; /* Warna cream sangat muda untuk latar utama */
+        --bg-cream-dark: #f5efeb; /* Warna cream dekorasi section */
+        --text-brown: #5c524e; /* Warna teks utama abu-abu kecokelatan */
+        --primary-cream: #d9c3b0; /* Warna cream pekat untuk aksen */
+        --accent-terracotta: #c97a63; /* Warna aksen terracotta untuk tombol/highlight */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-cream-light);
+        color: var(--text-brown);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Reset warna teks bawaan agar menyatu dengan tema cream */
+      .text-dark {
+        color: #3d3532 !important;
+      }
+      .text-muted {
+        color: #8a7e79 !important;
+      }
+
+      /* Efek transisi halus untuk semua elemen interaktif saat di-hover */
+      .nav-link,
+      .btn,
+      .card,
+      .rounded-circle,
+      img,
+      .card-hover-effect {
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      /* ================= NAVIGASI BLUR EFFECT ================= */
+      #main-navbar {
+        background-color: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(236, 228, 222, 0.7);
+      }
+
+      /* Efek garis bawah memanjang saat menu navigasi di-hover */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 2px;
+        left: 50%;
+        background-color: var(--accent-terracotta);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 60%;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--accent-terracotta) !important;
+        transform: translateY(-1px);
+      }
+
+      /* ================= HERO & IMAGES ================= */
+      .profile-img {
+        box-shadow: 0 10px 25px rgba(92, 82, 78, 0.08);
+      }
+      .profile-img:hover {
+        transform: scale(1.02) rotate(1deg);
+      }
+
+      /* ================= TOMBOL UTAMA DENGAN ANIMASI NAIK ================= */
+      .btn-primary-custom {
+        background-color: var(--accent-terracotta) !important;
+        border-color: var(--accent-terracotta) !important;
+        color: #ffffff !important;
+      }
+      .btn-primary-custom:hover {
+        background-color: #b2654f !important;
+        border-color: #b2654f !important;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(199, 122, 99, 0.35) !important;
+      }
+
+      /* ================= KARTU LIFT-UP HOVER ANIMATION ================= */
+      .card-hover-effect {
+        background-color: #ffffff;
+        border: 1px solid #ece4de !important;
+      }
+      .card-hover-effect:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 35px rgba(92, 82, 78, 0.08) !important;
+        border-color: var(--primary-cream) !important;
+      }
+
+      /* Zoom halus pada gambar di dalam kartu saat kartu di-hover */
+      .overflow-hidden img {
+        transform: scale(1);
+      }
+      .card-hover-effect:hover img {
+        transform: scale(1.04);
+      }
+
+      /* ================= SOSIAL MEDIA EFFEK JUMP & SPIN ================= */
+      .btn-outline-secondary {
+        border-color: var(--primary-cream) !important;
+        color: var(--text-brown) !important;
+      }
+      .btn-outline-secondary:hover {
+        background-color: var(--accent-terracotta) !important;
+        border-color: var(--accent-terracotta) !important;
+        color: #ffffff !important;
+        transform: scale(1.15) rotate(6deg);
+      }
+
+      /* Form Input Focus Effect */
+      .form-control:focus {
+        border-color: var(--accent-terracotta) !important;
+        box-shadow: 0 0 0 0.25rem rgba(199, 122, 99, 0.2) !important;
+      }
+
+      /* ================= TOMBOL BACK TO TOP ================= */
+      #to-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 999;
+        width: 45px;
+        height: 45px;
+        border-radius: 50% !important;
+        transition: all 0.3s ease;
+      }
+      #to-top:hover {
+        background-color: #b2654f !important;
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(199, 122, 99, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAVIGASI ================= -->
+    <nav
+      id="main-navbar"
+      class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm"
+    >
+      <div class="container">
+        <a class="navbar-brand py-2" href="#home">
+          <img src="img/logo.png" alt="BN" width="45" />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto text-center">
+            <li class="nav-item mx-2">
+              <a class="nav-link active text-dark fw-medium" href="#home"
+                >Beranda</a
+              >
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link text-dark fw-medium" href="#about"
+                >Tentang Saya</a
+              >
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link text-dark fw-medium" href="#portfolio"
+                >Keahlianku</a
+              >
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link text-dark fw-medium" href="#clients"
+                >Partner</a
+              >
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link text-dark fw-medium" href="#blog"
+                >Cerita TKJ</a
+              >
+            </li>
+            <li class="nav-item mx-2">
+              <a class="nav-link text-dark fw-medium" href="#contact"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= BERANDA (HERO) ================= -->
+    <section
+      id="home"
+      class="py-5"
+      style="
+        padding-top: 160px !important;
+        background-color: var(--bg-cream-light);
+      "
+    >
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1
+              class="fs-5 fw-semibold mb-2"
+              style="color: var(--accent-terracotta)"
+            >
+              Halo Semua 👋, Saya
+              <span class="d-block display-4 fw-bold text-dark mt-1"
+                >Olipia Setiawati Ramadani</span
+              >
+            </h1>
+            <h2 class="fs-4 fw-medium text-muted mb-4">
+              Anak TKJ |
+              <span class="text-dark fw-semibold"
+                >Suka Ngoprek Perangkat Jaringan</span
+              >
+            </h2>
+            <p class="fs-5 text-muted mb-5">
+              Katanya ngatur Router sama pasang kabel jaringan itu gampang?
+              <span
+                class="fw-bold text-dark d-block mt-1"
+                style="color: var(--accent-terracotta) !important"
+                >Eits, jangan salah! Seru banget tau!</span
+              >
+            </p>
+            <a
+              href="#contact"
+              class="btn btn-primary-custom px-4 py-3 rounded-pill fw-semibold shadow-sm"
+            >
+              Hubungi Saya
+            </a>
+          </div>
+          <div class="col-lg-6 text-center">
+            <div class="d-inline-block position-relative">
+              <img
+                src="img/your-name.png"
+                alt="Your Name"
+                class="img-fluid mx-auto rounded-4 profile-img"
+                style="max-height: 480px"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG SAYA ================= -->
+    <section
+      id="about"
+      class="py-5"
+      style="
+        padding-top: 80px !important;
+        padding-bottom: 80px !important;
+        background-color: var(--bg-cream-dark);
+      "
+    >
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <h4
+              class="fw-bold text-uppercase mb-3"
+              style="
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+                color: var(--accent-terracotta);
+              "
+            >
+              Tentang Saya
+            </h4>
+            <h2 class="fw-bold text-dark mb-4" style="max-width: 450px">
+              Yuk, Kenalan Sama Aku!
+            </h2>
+            <p class="text-muted fs-5">
+              Halo! Nama aku Olipia Setiawati Ramadani dari SMKN 3 Kota Tegal.
+              Sekarang aku duduk di kelas 11 Jurusan Teknik Jaringan Komputer
+              dan Telekomunikasi (TKJ). Di jurusan ini, aku belajar banyak
+              tentang cara kerja internet dan komputer.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="fw-semibold text-dark mb-3">Mari Berteman</h3>
+            <p class="text-muted fs-5 mb-4">
+              Selain sibuk belajar di lab komputer, aku juga aktif jadi pengurus
+              OSIS di SMKN 3 Tegal sebagai Ketua Divisi Informasi dan
+              Komunikasi. Tugas aku bikin desain dan bagi-bagi informasi seru ke
+              teman-teman semua!
+            </p>
+
+            <!-- SOSIAL MEDIA SECTION WITH ANIMATION -->
+            <div class="d-flex align-items-center">
+              <a
+                href="https://www.youtube.com/@oliviaseptianti5766"
+                target="_blank"
+                class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center me-2"
+                style="width: 42px; height: 42px"
+              >
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/oli_.vee/"
+                target="_blank"
+                class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center me-2"
+                style="width: 42px; height: 42px"
+              >
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/olipia-setiawati-ramadani-94a7953a2/"
+                target="_blank"
+                class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center me-2"
+                style="width: 42px; height: 42px"
+              >
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/olivia.septianti.7"
+                target="_blank"
+                class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 42px; height: 42px"
+              >
+                <i class="bi bi-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTFOLIO ================= -->
+    <section
+      id="portfolio"
+      class="py-5"
+      style="background-color: var(--bg-cream-light)"
+    >
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-md-8 col-lg-6">
+            <h4
+              class="fw-semibold mb-2"
+              style="color: var(--accent-terracotta)"
+            >
+              Perangkat Jaringan
+            </h4>
+            <h2 class="fw-bold text-dark mb-3">Apa Saja yang Aku Pelajari?</h2>
+            <p class="text-muted">
+              Inilah beberapa alat keras (hardware) jaringan komputer yang biasa
+              aku kuliti dan setting di sekolah.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center"
+        >
+          <!-- Project 1 (Router) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/1.jpg"
+                class="card-img-top"
+                alt="Router"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Setting Router (Mikrotik/Cisco)
+                </h3>
+                <p class="card-text text-muted">
+                  Belajar cara bagi-bagi kecepatan internet (Wi-Fi), memblokir
+                  situs web yang tidak aman, dan menghubungkan lab sekolah ke
+                  internet.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 (Switch) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/2.jpg"
+                class="card-img-top"
+                alt="Switch"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Mengatur Switch Hub
+                </h3>
+                <p class="card-text text-muted">
+                  Belajar menghubungkan banyak komputer di dalam satu ruangan
+                  pakai kabel, biar sesama komputer bisa saling kirim file dan
+                  data.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 (Access Point) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/3.jpg"
+                class="card-img-top"
+                alt="Access Point"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Pasang Access Point (Wi-Fi)
+                </h3>
+                <p class="card-text text-muted">
+                  Belajar cara membuat hotspot Wi-Fi sendiri, bikin nama Wi-Fi,
+                  kasih password, biar HP atau laptop teman-teman bisa ikutan
+                  konek.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 (Server) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/4.jpg"
+                class="card-img-top"
+                alt="Server Linux"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Belajar Komputer Server
+                </h3>
+                <p class="card-text text-muted">
+                  Belajar install sistem operasi Linux Ubuntu, bikin IP Address
+                  otomatis buat komputer client, biar jaringan di sekolah rapi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5 (Kabel LAN / FO) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/5.jpg"
+                class="card-img-top"
+                alt="Kabel Jaringan"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Crimping Kabel LAN & FO
+                </h3>
+                <p class="card-text text-muted">
+                  Serunya belajar memotong kabel, menyusun warna kabel UTP,
+                  sampai belajar menyambung kabel serat optik (Fiber Optic)
+                  pakai alat khusus.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6 (Simulasi Jaringan) -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/portfolio/6.jpg"
+                class="card-img-top"
+                alt="Simulasi Jaringan"
+              />
+              <div class="card-body pt-4">
+                <h3 class="card-title h5 fw-semibold text-dark">
+                  Simulasi Cisco Packet Tracer
+                </h3>
+                <p class="card-text text-muted">
+                  Belajar mendesain denah jaringan komputer di laptop sebelum
+                  dipasang aslinya, termasuk belajar cara pasang telepon kabel
+                  digital (VoIP).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLIENTS ================= -->
+    <section
+      id="clients"
+      class="py-5"
+      style="background-color: var(--bg-cream-dark)"
+    >
+      <div class="container my-4">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-md-8 col-lg-6">
+            <h4
+              class="fw-semibold mb-2"
+              style="color: var(--accent-terracotta)"
+            >
+              Partners
+            </h4>
+            <h2 class="fw-bold text-dark mb-3">Tempat Belajar & Kerja Sama</h2>
+            <p class="text-muted">
+              Instansi dan kampus keren yang membantu aku belajar lebih dalam
+              seputar dunia teknologi.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="row align-items-center justify-content-center text-center g-4"
+        >
+          <div class="col-6 col-md-3">
+            <div
+              class="bg-white p-3 rounded shadow-sm card-hover-effect"
+              style="max-width: 140px; margin: 0 auto"
+            >
+              <img
+                src="img/client/poltek.png"
+                alt="Poltek Harber"
+                class="img-fluid"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div
+              class="bg-white p-3 rounded shadow-sm card-hover-effect"
+              style="max-width: 140px; margin: 0 auto"
+            >
+              <img
+                src="img/client/DPPKBP2PA.png"
+                alt="DPPKBP2PA"
+                class="img-fluid"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div
+              class="bg-white p-3 rounded shadow-sm card-hover-effect"
+              style="max-width: 140px; margin: 0 auto"
+            >
+              <img
+                src="img/client/harkat-negeri.png"
+                alt="Harkat Negeri"
+                class="img-fluid"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOG (MENGGUNAKAN FILE LOKAL) ================= -->
+    <section
+      id="blog"
+      class="py-5"
+      style="background-color: var(--bg-cream-light)"
+    >
+      <div class="container my-4">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-md-8 col-lg-6">
+            <h4
+              class="fw-semibold mb-2"
+              style="color: var(--accent-terracotta)"
+            >
+              Blog
+            </h4>
+            <h2 class="fw-bold text-dark mb-3">Catatan Seru Anak TKJ</h2>
+            <p class="text-muted">
+              Kumpulan tips dan trik seputar komputer dan internet hasil dari
+              praktik aku di sekolah.
+            </p>
+          </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <!-- Blog 1 -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/client/1.jpg"
+                alt="WiFi Setup"
+                class="card-img-top w-100 object-fit-cover"
+                style="height: 200px"
+              />
+              <div class="card-body p-4">
+                <h3 class="h5 fw-semibold mb-3">
+                  <a
+                    href="#"
+                    class="text-decoration-none text-dark d-block text-truncate"
+                    >Cara Pasang & Setting WiFi Sekolah</a
+                  >
+                </h3>
+                <p class="text-muted card-text mb-4">
+                  Tips memasang Wifi di Sekolah supaya tidak lemot dipakai
+                  banyak orang sekaligus.
+                </p>
+                <a
+                  href="https://www.tembolok.id/cara-pasang-dan-setting-wifi-sekolah/"
+                  target="_blank"
+                  class="btn btn-primary-custom btn-sm rounded px-3"
+                  >Baca Selengkapnya</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Blog 2 -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/client/2.jpg"
+                alt="Server Linux"
+                class="card-img-top w-100 object-fit-cover"
+                style="height: 200px"
+              />
+              <div class="card-body p-4">
+                <h3 class="h5 fw-semibold mb-3">
+                  <a
+                    href="#"
+                    class="text-decoration-none text-dark d-block text-truncate"
+                    >Bikin IP Address Otomatis di Server</a
+                  >
+                </h3>
+                <p class="text-muted card-text mb-4">
+                  Capek masukin IP satu-satu? Yuk, belajar setting DHCP Server
+                  di Linux Ubuntu biar konek otomatis.
+                </p>
+                <a
+                  href="https://cloudcone.com/docs/article/how-to-configure-a-static-ip-address-on-linux/"
+                  target="_blank"
+                  class="btn btn-primary-custom btn-sm rounded px-3"
+                  >Baca Selengkapnya</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Blog 3 -->
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm rounded-3 card-hover-effect overflow-hidden"
+            >
+              <img
+                src="img/client/3.jpg"
+                alt="Internet Lemot"
+                class="card-img-top w-100 object-fit-cover"
+                style="height: 200px"
+              />
+              <div class="card-body p-4">
+                <h3 class="h5 fw-semibold mb-3">
+                  <a
+                    href="#"
+                    class="text-decoration-none text-dark d-block text-truncate"
+                    >Kenapa Wi-Fi Suka Lemot?</a
+                  >
+                </h3>
+                <p class="text-muted card-text mb-4">
+                  Ternyata posisi pasang Access Point atau tabrakan sinyal bisa
+                  bikin lemot lho. Ini solusinya!
+                </p>
+                <a
+                  href="https://jakarta.telkomuniversity.ac.id/ketahui-penyebab-wifi-lemot-dan-bagaimana-cara-mengatasinya/"
+                  target="_blank"
+                  class="btn btn-primary-custom btn-sm rounded px-3"
+                  >Baca Selengkapnya</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section
+      id="contact"
+      class="py-5"
+      style="
+        padding-top: 80px !important;
+        padding-bottom: 80px !important;
+        background-color: var(--bg-cream-dark);
+      "
+    >
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-md-8 col-lg-6">
+            <h4
+              class="fw-semibold mb-2"
+              style="color: var(--accent-terracotta)"
+            >
+              Contact
+            </h4>
+            <h2 class="fw-bold text-dark mb-3">Hubungi Saya</h2>
+            <p class="text-muted">
+              Mau tanya-tanya soal cara setting router, butuh bantuan jaringan
+              komputer, atau mau ajak kolaborasi bikin proyek teknologi bareng?
+              Yuk, kirim pesan di bawah ini!
+            </p>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <form
+              class="bg-white p-4 rounded-4 shadow-sm border"
+              style="border-color: #ece4de !important"
+            >
+              <div class="mb-4">
+                <label
+                  for="name"
+                  class="form-label fw-bold"
+                  style="color: var(--text-brown)"
+                  >Nama</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control p-3"
+                  style="
+                    background-color: var(--bg-cream-light);
+                    border-color: #ece4de;
+                  "
+                />
+              </div>
+              <div class="mb-4">
+                <label
+                  for="email"
+                  class="form-label fw-bold"
+                  style="color: var(--text-brown)"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control p-3"
+                  style="
+                    background-color: var(--bg-cream-light);
+                    border-color: #ece4de;
+                  "
+                />
+              </div>
+              <div class="mb-4">
+                <label
+                  for="message"
+                  class="form-label fw-bold"
+                  style="color: var(--text-brown)"
+                  >Pesan</label
+                >
+                <textarea
+                  id="message"
+                  class="form-control p-3"
+                  style="
+                    height: 130px;
+                    background-color: var(--bg-cream-light);
+                    border-color: #ece4de;
+                  "
+                ></textarea>
+              </div>
+              <div class="d-grid">
+                <button
+                  type="submit"
+                  class="btn btn-primary-custom py-3 fw-semibold rounded-pill"
+                >
+                  Kirim Pesan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="text-white-50 pt-5 pb-4" style="background-color: #3d3532">
+      <div class="container">
+        <div class="row text-md-start">
+          <div class="col-md-4 mb-4">
+            <h2 class="mb-4 fw-bold text-white">Olipia Setiawati Ramadani</h2>
+            <h3 class="h5 mb-3 fw-bold text-white">Hubungi Saya</h3>
+            <p class="mb-1 text-white-50">septiantiolivia@gmail.com</p>
+            <p class="mb-1 text-white-50">+6281575824220</p>
+            <p class="mb-1 text-white-50">SMKN 3 Kota Tegal</p>
+            <p class="mb-1 text-white-50">Tegal, Indonesia</p>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h3
+              class="h6 mb-4 fw-semibold text-white text-uppercase"
+              style="letter-spacing: 1px"
+            >
+              Kategori Tulisan
+            </h3>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#" class="text-reset text-decoration-none"
+                  >Hardware Jaringan</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#" class="text-reset text-decoration-none"
+                  >Server & Linux</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#" class="text-reset text-decoration-none"
+                  >Dunia Komputer</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h3
+              class="h6 mb-4 fw-semibold text-white text-uppercase"
+              style="letter-spacing: 1px"
+            >
+              Tautan
+            </h3>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="#home" class="text-reset text-decoration-none"
+                  >Beranda</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#about" class="text-reset text-decoration-none"
+                  >Tentang Saya</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#portfolio" class="text-reset text-decoration-none"
+                  >Keahlianku</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#blog" class="text-reset text-decoration-none">Blog</a>
+              </li>
+              <li class="mb-2">
+                <a href="#clients" class="text-reset text-decoration-none"
+                  >Partner</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#contact" class="text-reset text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row pt-4 mt-4 border-top border-secondary text-center">
+          <div class="col-10 mx-auto">
+            <div class="d-flex justify-content-center mb-4">
+              <a
+                href="https://www.youtube.com/@oliviaseptianti5766"
+                target="_blank"
+                class="btn btn-outline-light rounded-circle me-2 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px; border-color: #6e625d"
+                ><i class="bi bi-youtube"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/oli_.vee/"
+                target="_blank"
+                class="btn btn-outline-light rounded-circle me-2 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px; border-color: #6e625d"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/olipia-setiawati-ramadani-94a7953a2/"
+                target="_blank"
+                class="btn btn-outline-light rounded-circle me-2 d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px; border-color: #6e625d"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+              <a
+                href="https://www.facebook.com/olivia.septianti.7"
+                target="_blank"
+                class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 38px; height: 38px; border-color: #6e625d"
+                ><i class="bi bi-facebook"></i
+              ></a>
+            </div>
+            <p class="small text-secondary">
+              Dibuat dengan <span class="text-danger">❤️</span> oleh
+              <a
+                href="#"
+                target="_blank"
+                class="text-decoration-none fw-bold"
+                style="color: var(--accent-terracotta)"
+                >Olipia Setiawati Ramadani</a
+              >, menggunakan Bootstrap 5.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Tombol Back to Top -->
+    <a
+      href="#home"
+      class="btn btn-primary-custom text-white shadow d-flex align-items-center justify-content-center"
+      id="to-top"
+    >
+      <i class="bi bi-chevron-up fs-5"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/script.js"></script>
+  </body>
+</html>
